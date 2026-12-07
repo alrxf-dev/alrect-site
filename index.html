@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alrect — Developer & Founder</title>
+<meta name="description" content="Alrect membangun produk digital: bot AI WhatsApp, storefront, dan eksperimen open-source.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== Design tokens ===== */
+:root{
+  --page:#F8FAFC;
+  --surface:#FFFFFF;
+  --border:#E2E8F0;
+  --ink:#0F172A;
+  --muted:#475569;
+  --brand:#4D7C0F;
+  --brand-ink:#FFFFFF;
+  --r-s:6px; --r-m:8px; --r-lg:12px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:128px;
+  --disp:"Fraunces",Georgia,serif;
+  --body:"Inter",system-ui,sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--page);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1104px;margin:0 auto;padding:0 var(--s5)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:var(--r-s)}
+.skip{position:absolute;left:-9999px;top:var(--s3)}
+.skip:focus{left:var(--s3);background:var(--brand);color:var(--brand-ink);padding:var(--s2) var(--s4);z-index:50}
+
+/* ===== header ===== */
+header{position:sticky;top:0;background:var(--page);border-bottom:1px solid var(--border);z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.wordmark{font-family:var(--disp);font-weight:600;font-size:19px;text-decoration:none}
+.wordmark::after{content:"";display:inline-block;width:7px;height:7px;background:var(--brand);border-radius:50%;margin-left:var(--s2)}
+nav ul{display:flex;gap:var(--s6);list-style:none}
+nav a{text-decoration:none;font-size:14px;font-weight:500;color:var(--muted);transition:color 150ms var(--ease)}
+nav a:hover{color:var(--ink)}
+
+/* ===== hero: asymmetric two-column ===== */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--s8);padding:var(--s9) 0 var(--s8);align-items:start}
+.hero h1{font-family:var(--disp);font-weight:500;font-size:clamp(38px,5.2vw,58px);line-height:1.12;letter-spacing:-.01em}
+.hero .lede{margin-top:var(--s5);color:var(--muted);font-size:18px;max-width:60ch}
+.hero .actions{margin-top:var(--s6);display:flex;gap:var(--s4);flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:var(--s2);font-weight:500;font-size:15px;padding:12px 20px;border-radius:var(--r-m);text-decoration:none;border:1px solid transparent;transition:background 150ms var(--ease),border-color 150ms var(--ease)}
+.btn-primary{background:var(--brand);color:var(--brand-ink)}
+.btn-primary:hover{background:#426A0D}
+.btn-secondary{border-color:var(--border);background:var(--surface)}
+.btn-secondary:hover{border-color:var(--muted)}
+/* status card: dominant element, real data only */
+.status-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--s5)}
+.status-card h2{font-family:var(--body);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:var(--s4)}
+.status-card ul{list-style:none;display:grid;gap:var(--s3)}
+.status-card li{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding-bottom:var(--s3);border-bottom:1px solid var(--border);font-size:14px}
+.status-card li:last-child{border-bottom:none;padding-bottom:0}
+.status-card .k{color:var(--muted)}
+.status-card .v{font-weight:500;text-align:right}
+
+/* ===== selected work: editorial rows, not cards ===== */
+.work{padding:var(--s7) 0;border-top:1px solid var(--border)}
+.section-label{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);margin-bottom:var(--s5)}
+.work-intro{font-family:var(--disp);font-size:clamp(24px,3vw,32px);font-weight:500;line-height:1.25;max-width:24ch;margin-bottom:var(--s6)}
+.work-list{list-style:none}
+.work-row{display:grid;grid-template-columns:110px 1fr auto;gap:var(--s5);padding:var(--s5) var(--s3);border-bottom:1px solid var(--border);text-decoration:none;transition:background 150ms var(--ease);border-radius:var(--r-m)}
+.work-row:hover{background:var(--surface)}
+.work-row .yr{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:var(--s1)}
+.work-row h3{font-family:var(--disp);font-size:22px;font-weight:500;line-height:1.3}
+.work-row p{margin-top:var(--s1);color:var(--muted);font-size:15px;max-width:64ch}
+.work-row .stack{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;align-self:center;text-align:right}
+.work-row .live{display:inline-block;margin-top:var(--s2);font-size:13px;font-weight:500;color:var(--brand);text-decoration:none;border-bottom:1px solid transparent;transition:border-color 150ms var(--ease)}
+.work-row .live:hover{border-bottom-color:var(--brand)}
+
+/* ===== principles: asymmetric two columns ===== */
+.principles{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:var(--s8) 0}
+.principles-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:var(--s8)}
+.principles .lede{font-family:var(--disp);font-size:clamp(22px,2.8vw,30px);font-weight:500;line-height:1.35}
+.principles ol{list-style:none;counter-reset:p;display:grid;gap:var(--s5)}
+.principles li{counter-increment:p;display:grid;grid-template-columns:40px 1fr;gap:var(--s4)}
+.principles li::before{content:counter(p,decimal-leading-zero);font-size:13px;font-weight:500;color:var(--brand);font-variant-numeric:tabular-nums;padding-top:3px}
+.principles h3{font-size:16px;font-weight:500;margin-bottom:var(--s1)}
+.principles p{color:var(--muted);font-size:15px;max-width:60ch}
+
+/* ===== contact ===== */
+.contact{padding:var(--s9) 0;text-align:center}
+.contact h2{font-family:var(--disp);font-weight:500;font-size:clamp(30px,4vw,44px);line-height:1.2}
+.contact p{margin:var(--s4) auto var(--s6);color:var(--muted);max-width:48ch}
+
+footer{border-top:1px solid var(--border);padding:var(--s5) 0}
+.foot{display:flex;justify-content:space-between;gap:var(--s4);font-size:13px;color:var(--muted);flex-wrap:wrap}
+.foot a{text-decoration:none;transition:color 150ms var(--ease)}
+.foot a:hover{color:var(--ink)}
+
+/* micro-interaction: reveal via transform/opacity only */
+.reveal{opacity:0;transform:translateY(12px);transition:opacity 200ms var(--ease),transform 200ms var(--ease)}
+.reveal.vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:0ms!important;animation:none!important}
+  .reveal{opacity:1;transform:none}
+}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:var(--s6);padding:var(--s8) 0 var(--s7)}
+  .principles-grid{grid-template-columns:1fr;gap:var(--s5)}
+  nav ul{display:none}
+}
+@media (max-width:560px){
+  .work-row{grid-template-columns:1fr;gap:var(--s2)}
+  .work-row .stack{text-align:left}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Lewati ke daftar karya</a>
+
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="/">Alrect</a>
+    <nav aria-label="Navigasi utama">
+      <ul>
+        <li><a href="#work">Karya</a></li>
+        <li><a href="#principles">Cara Kerja</a></li>
+        <li><a href="#contact">Kontak</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <h1>Produk digital yang dibangun serius, dirilis cepat.</h1>
+      <p class="lede">Saya Alrect — developer independen di Indonesia. Fokus saya: bot AI yang benar-benar dipakai sehari-hari, storefront yang jalan, dan eksperimen open-source yang bisa dibaca ulang orang lain.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#work">Lihat karya</a>
+        <a class="btn btn-secondary" href="https://github.com/alrxf-dev">GitHub</a>
+      </div>
+    </div>
+    <aside class="status-card" aria-label="Status proyek saat ini">
+      <h2>Saat ini</h2>
+      <ul>
+        <li><span class="k">Fokus</span><span class="v">AlrXin — asisten AI WhatsApp</span></li>
+        <li><span class="k">Sedang dibangun</span><span class="v">Alrect Store</span></li>
+        <li><span class="k">Repo publik</span><span class="v"><a href="https://github.com/alrxf-dev" style="text-decoration:underline">github.com/alrxf-dev</a></span></li>
+        <li><span class="k">Terbuka untuk</span><span class="v">Kolaborasi &amp; proyek</span></li>
+      </ul>
+    </aside>
+  </section>
+
+  <section id="work" class="wrap work">
+    <p class="section-label">Karya terpilih</p>
+    <h2 class="work-intro">Empat hal yang saya bangun — semuanya hidup, bukan konsep.</h2>
+    <ul class="work-list">
+      <li><a class="work-row reveal" href="https://github.com/alrxf-dev/Alrect-store">
+        <span class="yr">2025</span>
+        <span>
+          <h3>Alrect Store</h3>
+          <p>Storefront privat untuk produk digital — katalog sampai alur pembelian, dikerjakan end-to-end sendiri.</p>
+        </span>
+        <span class="stack">E-commerce · privat</span>
+      </a></li>
+      <li><a class="work-row reveal" href="https://github.com/alrxf-dev/AlrXin-portofolio">
+        <span class="yr">2025</span>
+        <span>
+          <h3>AlrXin</h3>
+          <p>Asisten AI pribadi di WhatsApp: riset, coding, dokumen, dan pengingat — semuanya lewat satu percakapan.</p>
+          <span class="live">Baca selengkapnya →</span>
+        </span>
+        <span class="stack">AI agent · publik</span>
+      </a></li>
+      <li><a class="work-row reveal" href="https://github.com/alrxf-dev/Catur-arena">
+        <span class="yr">2025</span>
+        <span>
+          <h3>Catur Arena</h3>
+          <p>Arena catur untuk main cepat dan kompetitif. Dibuat karena catur adalah satu-satunya game yang tidak pernah selesai.</p>
+        </span>
+        <span class="stack">Game · privat</span>
+      </a></li>
+      <li><a class="work-row reveal" href="https://github.com/alrxf-dev/Open-source">
+        <span class="yr">2025</span>
+        <span>
+          <h3>Open Source</h3>
+          <p>Repo publik dan eksperimen yang dibagikan gratis — kode bagus layak dibaca, bukan cuma dijalankan.</p>
+          <span class="live">Lihat di GitHub →</span>
+        </span>
+        <span class="stack">Komunitas · publik</span>
+      </a></li>
+    </ul>
+  </section>
+
+  <section id="principles" class="principles">
+    <div class="wrap principles-grid">
+      <p class="lede">Tiga aturan yang saya pegang di setiap proyek.</p>
+      <ol>
+        <li>
+          <div>
+            <h3>Ship dulu, sempurnakan nanti</h3>
+            <p>Versi yang dirilis dan dipakai orang selalu mengalahkan versi sempurna yang hanya ada di kepala.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Detail yang terasa, bukan yang dilihat</h3>
+            <p>Spacing yang konsisten, tipografi yang disengaja, micro-interaction yang menjelaskan — bukan yang menghibur.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Bagikan yang berhasil</h3>
+            <p>Eksperimen yang gagal tetap dipublish — dokumentasi kegagalan lebih langka daripada portofolio sukses.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact" class="wrap contact">
+    <h2>Punya ide yang perlu dibangun?</h2>
+    <p>Saya paling cepat dihubungi lewat GitHub atau WhatsApp — dan ya, bot saya sendiri yang sering menjawab duluan.</p>
+    <a class="btn btn-primary" href="https://github.com/alrxf-dev">Hubungi via GitHub</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Alrect</span>
+    <span><a href="https://github.com/alrxf-dev">github.com/alrxf-dev</a> · Dibuat tanpa template</span>
+  </div>
+</footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
